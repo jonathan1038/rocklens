@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Lens | Fotografía para Bandas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --offblack: #111111;
+    --dark: #1a1a1a;
+    --mid: #2c2c2c;
+    --steel: #3d3d3d;
+    --gray: #888;
+    --light: #c8c8c8;
+    --white: #f5f2ee;
+    --red: #c0392b;
+    --red-dark: #922b21;
+    --red-glow: rgba(192,57,43,0.15);
+    --gold: #b8922a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ───── NAV ───── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--red); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--red); }
+
+  .nav-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 0.55rem 1.4rem;
+    border: 1px solid var(--red);
+    transition: background 0.2s, color 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: transparent;
+    color: var(--red) !important;
+  }
+
+  /* ───── HERO ───── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: 0 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  /* Grid of placeholder photo boxes */
+  .hero-photos {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    opacity: 0.35;
+  }
+
+  .hero-photo {
+    background: var(--dark);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(30%) contrast(1.1);
+  }
+
+  /* Placeholder cuando no hay imagen */
+  .hero-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #1f1f1f 0%, #111 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #333;
+    text-transform: uppercase;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.7) 55%, rgba(10,10,10,0.2) 100%);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+  }
+
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--red);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--light);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    background: var(--red);
+    color: var(--white);
+    padding: 1rem 2.2rem;
+    text-decoration: none;
+    border: 1px solid var(--red);
+    transition: all 0.25s;
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--red);
+  }
+
+  .btn-ghost {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--light);
+    padding: 1rem 2.2rem;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.25s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--white);
+    color: var(--white);
+  }
+
+  /* ───── SECTION COMMONS ───── */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    font-size: 1rem;
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ───── SERVICIOS ───── */
+  #servicios {
+    background: var(--offblack);
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .service-card {
+    background: var(--offblack);
+    padding: 2.5rem 2rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--red);
+    transition: width 0.35s;
+  }
+
+  .service-card:hover { background: var(--dark); }
+  .service-card:hover::before { width: 100%; }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: rgba(192,57,43,0.12);
+    line-height: 1;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+  }
+
+  .service-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ───── PORTAFOLIO ───── */
+  #portafolio { background: var(--black); }
+
+  .portafolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .portafolio-note {
+    font-size: 0.82rem;
+    color: var(--steel);
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* Layout para fotos verticales */
+  .gallery-masonry {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+  }
+
+  .gallery-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--dark);
+    cursor: pointer;
+  }
+
+  /* Fotos verticales: más altas */
+  .gallery-item.tall { aspect-ratio: 2/3; }
+  /* Fotos cuadradas */
+  .gallery-item.square { aspect-ratio: 1/1; }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease, filter 0.3s;
+    filter: grayscale(20%);
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+  }
+
+  /* Placeholder de galería */
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    transition: background 0.25s;
+  }
+
+  .gallery-item:hover .gallery-placeholder { background: var(--mid); }
+
+  .gallery-placeholder .icon {
+    font-size: 1.5rem;
+    color: var(--steel);
+  }
+
+  .gallery-placeholder p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2.5px;
+    color: var(--steel);
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,0.7);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 0.3rem 0.7rem;
+  }
+
+  .portafolio-cta {
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  /* ───── PROCESO ───── */
+  #proceso {
+    background: var(--offblack);
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .proceso-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .proceso-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    color: var(--red);
+    letter-spacing: 1px;
+    min-width: 2rem;
+    padding-top: 0.1rem;
+  }
+
+  .step-content h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .step-content p {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .proceso-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .proceso-img {
+    position: relative;
+    overflow: hidden;
+    background: var(--dark);
+  }
+
+  .proceso-img.main { aspect-ratio: 3/4; }
+  .proceso-img.accent { aspect-ratio: 16/9; }
+
+  .proceso-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(15%);
+  }
+
+  .proceso-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--dark) 0%, #1a1a1a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .proceso-img-placeholder p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--steel);
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  .red-accent {
+    width: 40px;
+    height: 2px;
+    background: var(--red);
+    margin-bottom: 0.3rem;
+  }
+
+  /* ───── CONTACTO ───── */
+  #contacto {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    margin-top: 4rem;
+  }
+
+  .contact-left h2 { margin-bottom: 1.2rem; }
+
+  .contact-body {
+    font-size: 0.95rem;
+    color: var(--gray);
+    line-height: 1.85;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: var(--offblack);
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-link::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--red);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.25s;
+  }
+
+  .contact-link:hover {
+    background: var(--dark);
+    border-color: rgba(255,255,255,0.12);
+  }
+
+  .contact-link:hover::before { transform: scaleY(1); }
+
+  .contact-link-icon {
+    font-size: 1.4rem;
+    min-width: 1.8rem;
+    text-align: center;
+  }
+
+  .contact-link-text { flex: 1; }
+
+  .contact-link-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-link-value {
+    font-size: 0.95rem;
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  .contact-link-arrow {
+    font-size: 1.1rem;
+    color: var(--red);
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: all 0.25s;
+  }
+
+  .contact-link:hover .contact-link-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Info box derecha */
+  .contact-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .info-block {
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: var(--offblack);
+  }
+
+  .info-block h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .info-list li {
+    font-size: 0.88rem;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 300;
+  }
+
+  .info-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--red);
+    display: block;
+    flex-shrink: 0;
+  }
+
+  /* ───── FOOTER ───── */
+  footer {
+    background: var(--offblack);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--red); }
+
+  footer p {
+    font-size: 0.78rem;
+    color: var(--steel);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  /* ───── SCROLL ANIMATION ───── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 0 1.5rem; }
+    .hero-photos { grid-template-columns: repeat(2, 1fr); }
+    .proceso-grid,
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+    footer { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">ROCK<span>LENS</span></a>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#portafolio">Portafolio</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Contratar</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-photos">
+      <!-- Reemplaza src="" con tus imágenes. Tip: usa fotos verticales. -->
+      <div class="hero-photo">
+                <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\Foto(10).jpg" alt="Fotodecantantefemenina"> 
+      </div>
+      <div class="hero-photo">
+                <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\Foto(10).jpg" alt=""> 
+      </div>
+      <div class="hero-photo">
+      
+        <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\Foto(1).jpg"> 
+      </div>
+      <div class="hero-photo">
+                <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\Foto(3).jpg"> 
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-tag">Fotografía profesional</p>
+    <h1>La imagen<br>que tu<br><em>banda</em><br>necesita</h1>
+    <p class="hero-sub">
+      Cobertura de conciertos, portadas de álbumes e imagen de grupo. 
+      Todo lo visual que una banda de rock necesita para brillar.
+    </p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">Habla conmigo</a>
+      <a href="#portafolio" class="btn-ghost">Ver trabajo</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="services-header">
+    <div>
+      <p class="section-label">Lo que ofrezco</p>
+      <h2>Servicios</h2>
+    </div>
+    <p class="section-intro">
+      Me especializo en capturar la energía y la identidad visual de las bandas de rock, desde el escenario hasta el estudio.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <p class="service-num">01</p>
+      <p class="service-title">Cobertura de Eventos</p>
+      <p class="service-desc">
+        Capturo el momento exacto donde la música y la emoción se encuentran. Conciertos, lanzamientos, festivales — registro la energía en vivo que define a una banda.
+      </p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-num">02</p>
+      <p class="service-title">Portadas de Álbum</p>
+      <p class="service-desc">
+        Fotografía conceptual y de alta producción pensada para ser la cara de tu disco. Planeamos juntos el concepto visual que comunique el alma de tu música.
+      </p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-num">03</p>
+      <p class="service-title">Imagen de Grupo</p>
+      <p class="service-desc">
+        Sesiones fotográficas para prensa, redes sociales y material promocional. Retratos individuales y grupales que proyectan carácter e identidad.
+      </p>
+    </div>
+    <div class="service-card reveal">
+      <p class="service-num">04</p>
+      <p class="service-title">Imagen Completa</p>
+      <p class="service-desc">
+        Paquete integral que cubre todos los aspectos visuales de tu banda: en vivo, prensa, portada y contenido para redes. Una identidad coherente de principio a fin.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section id="portafolio">
+  <div class="portafolio-header">
+    <div>
+      <p class="section-label">Trabajo reciente</p>
+      <h2>Portafolio</h2>
+    </div>
+    <p class="portafolio-note">Más trabajo en Instagram →</p>
+  </div>
+
+  <!-- 
+    GALERÍA: Optimizada para fotos verticales.
+    Reemplaza los bloques .gallery-placeholder con:
+    <img src="fotos/nombre.jpg" alt="descripción">
+    
+    Las clases "tall" son para fotos verticales (2:3).
+    Las clases "square" son para fotos cuadradas (1:1).
+  -->
+  <div class="gallery-masonry">
+    <!-- Columna 1 -->
+    <div class="gallery-col">
+      <div class="gallery-item tall reveal">
+        <div class="gallery-placeholder">
+          <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\Foto(1).jpg"> 
+          <div class="red-accent"></div>
+          
+        </div>
+        <div class="gallery-overlay"><span class="gallery-tag">Evento en vivo</span></div>
+      </div>
+      <div class="gallery-item square reveal">
+        <div class="gallery-placeholder">
+           <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\Foto(5).jpg"> 
+          <div class="red-accent"></div>
+          
+        </div>
+        <div class="gallery-overlay"><span class="gallery-tag">Imagen de grupo</span></div>
+      </div>
+    </div>
+
+    <!-- Columna 2 -->
+    <div class="gallery-col">
+      <div class="gallery-item square reveal">
+        <div class="gallery-placeholder">
+          <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\Foto(7).jpg">
+          <div class="red-accent"></div>
+          
+        </div>
+        <div class="gallery-overlay"><span class="gallery-tag">Portada álbum</span></div>
+      </div>
+      <div class="gallery-item tall reveal">
+        <div class="gallery-placeholder">
+           <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\Foto(8).jpg"> 
+          <div class="red-accent"></div>
+         
+        </div>
+        <div class="gallery-overlay"><span class="gallery-tag">Evento en vivo</span></div>
+      </div>
+    </div>
+
+    <!-- Columna 3 -->
+    <div class="gallery-col">
+      <div class="gallery-item tall reveal">
+        <div class="gallery-placeholder">
+          <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\Foto(6).jpg"> 
+          <div class="red-accent"></div>
+         
+        </div>
+        <div class="gallery-overlay"><span class="gallery-tag">Imagen de grupo</span></div>
+      </div>
+      <div class="gallery-item square reveal">
+        <div class="gallery-placeholder">
+           <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\09210019.jpg"> 
+          <div class="red-accent"></div>
+          
+        </div>
+        <div class="gallery-overlay"><span class="gallery-tag">Evento en vivo</span></div>
+      </div>
+    </div>
+
+    <!-- Columna 4 -->
+    <div class="gallery-col">
+      <div class="gallery-item square reveal">
+        <div class="gallery-placeholder">
+           <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\03090012.jpg"> 
+          <div class="red-accent"></div>
+        
+        </div>
+        <div class="gallery-overlay"><span class="gallery-tag">Portada álbum</span></div>
+      </div>
+      <div class="gallery-item tall reveal">
+        <div class="gallery-placeholder">
+           <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\Foto(3).jpg"> 
+          <div class="red-accent"></div>
+         
+        </div>
+        <div class="gallery-overlay"><span class="gallery-tag">Imagen de grupo</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="portafolio-cta">
+    <a href="https://www.instagram.com/fotoxrolo" target="_blank" class="btn-ghost">
+      Ver más en Instagram →
+    </a>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <p class="section-label">Cómo trabajo</p>
+  <h2>El Proceso</h2>
+
+  <div class="proceso-grid">
+    <div class="proceso-steps">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <div class="step-content">
+          <h3>Conversación inicial</h3>
+          <p>Hablamos sobre tu banda, tu música y lo que quieren comunicar. Entiendo tu identidad antes de tomar la primera foto.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">02</span>
+        <div class="step-content">
+          <h3>Planeación visual</h3>
+          <p>Definimos locaciones, estética, vestuario y concepto. Todo pensado para que el resultado sea coherente con tu sonido.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">03</span>
+        <div class="step-content">
+          <h3>Sesión o cobertura</h3>
+          <p>En estudio, locación o en vivo. Trabajo de manera natural para capturar momentos reales y poderosos.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">04</span>
+        <div class="step-content">
+          <h3>Edición y entrega</h3>
+          <p>Selección y edición profesional. Entrega de archivos en alta resolución listos para prensa, redes y producción física.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="proceso-visual reveal">
+      <div class="proceso-img main">
+         <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\09210045.jpg"> 
+        <div class="proceso-img-placeholder">
+          <div class="red-accent"></div>
+          
+        </div>
+      </div>
+      <div class="proceso-img accent">
+         <img src="C:\Users\ESMELINA\Documents\Paginas\Rocklens\fotos\Foto(9).jpg"> 
+        <div class="proceso-img-placeholder">
+          <div class="red-accent"></div>
+         
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <p class="section-label">¿Listo para trabajar?</p>
+
+  <div class="contact-grid">
+    <div class="contact-left">
+      <h2>Hablemos de<br>tu proyecto</h2>
+      <p class="contact-body">
+        Ya sea un concierto, una portada o toda la imagen de tu banda — cuéntame qué tienes en mente. 
+        Respondo rápido y sin compromisos.
+      </p>
+
+      <div class="contact-links">
+        <!-- WHATSAPP: reemplaza +57XXXXXXXXXX con tu número (con código de país, sin espacios) -->
+        <a href="https://wa.me/+573057064252?text=Hola,%20vi%20tu%20trabajo%20y%20quiero%20contratar%20una%20sesi%C3%B3n%20fotogr%C3%A1fica%20para%20mi%20banda." 
+           target="_blank" class="contact-link">
+          <span class="contact-link-icon">📲</span>
+          <span class="contact-link-text">
+            <span class="contact-link-label">WhatsApp</span>
+            <span class="contact-link-value">+57 3057064252</span>
+          </span>
+          <span class="contact-link-arrow">→</span>
+        </a>
+
+        <!-- INSTAGRAM: reemplaza TU_USUARIO con tu arroba -->
+        <a href="https://www.instagram.com/fotoxrolo/" target="_blank" class="contact-link">
+          <span class="contact-link-icon">📷</span>
+          <span class="contact-link-text">
+            <span class="contact-link-label">Instagram</span>
+            <span class="contact-link-value">@fotoxrolo</span>
+          </span>
+          <span class="contact-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="info-block reveal">
+        <h3>¿Qué incluye cada servicio?</h3>
+        <ul class="info-list">
+          <li>Sesión de fotos profesional en locación o estudio</li>
+          <li>Edición y retoque de imágenes seleccionadas</li>
+          <li>Entrega en alta resolución (web + imprenta)</li>
+          <li>Derechos de uso para prensa y redes sociales</li>
+          <li>Galería privada para descargar las fotos</li>
+        </ul>
+      </div>
+
+      <div class="info-block reveal">
+        <h3>Tipos de sesión disponibles</h3>
+        <ul class="info-list">
+          <li>Cobertura de conciertos y eventos en vivo</li>
+          <li>Sesión de imagen de grupo o individual</li>
+          <li>Fotografía para portadas de álbum o EP</li>
+          <li>Paquete imagen completa de banda</li>
+        </ul>
+      </div>
+
+      <div class="info-block reveal">
+        <h3>Zonas de trabajo</h3>
+        <ul class="info-list">
+          <li>Bogotá y área metropolitana</li>
+          <li>Disponible para viajes según el proyecto</li>
+          <li>Estudio propio o locación elegida por la banda</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">ROCK<span>LENS</span></span>
+  <p>© 2025 · Fotografía para bandas de rock</p>
+  <p>Hecho con pasión por la música</p>
+</footer>
+
+<script>
+  // Animaciones de scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger para grillas
+  document.querySelectorAll('.services-grid .service-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 80}ms`;
+  });
+
+  document.querySelectorAll('.gallery-item').forEach((item, i) => {
+    item.style.transitionDelay = `${(i % 4) * 60}ms`;
+  });
+</script>
+</body>
+</html>
