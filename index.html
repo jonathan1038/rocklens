@@ -3,9 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rock Lens | Fotografía para Bandas</title>
+<title>Rock Lens | Fotografía para Bandas de Rock y Conciertos en Bogotá</title>
+<meta name="description" content="Fotografía profesional para bandas de rock en Bogotá: cobertura de conciertos y festivales, portadas de álbum, sesiones de estudio e imagen de grupo. Cotiza tu sesión por WhatsApp.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://jonathan1038.github.io/rocklens/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Rock Lens">
+<meta property="og:url" content="https://jonathan1038.github.io/rocklens/">
+<meta property="og:title" content="Rock Lens | Fotografía para Bandas de Rock y Conciertos en Bogotá">
+<meta property="og:description" content="Cobertura de conciertos, portadas de álbum e imagen visual para bandas de rock en Bogotá y Colombia.">
+<meta property="og:image" content="https://jonathan1038.github.io/rocklens/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Banda de rock tocando en vivo bajo luces rojas y violetas — Fotografía por Rock Lens Bogotá">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rock Lens | Fotografía para Bandas de Rock en Bogotá">
+<meta name="twitter:description" content="Cobertura de conciertos, portadas de álbum e imagen visual para bandas de rock en Bogotá y Colombia.">
+<meta name="twitter:image" content="https://jonathan1038.github.io/rocklens/img/og-cover.jpg">
+
+<!-- Fuentes -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Datos estructurados (Schema.org) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Rock Lens - Fotografía para Bandas",
+  "url": "https://jonathan1038.github.io/rocklens/",
+  "image": "https://jonathan1038.github.io/rocklens/img/og-cover.jpg",
+  "description": "Servicio de fotografía profesional para bandas de rock en Bogotá: cobertura de conciertos y festivales, portadas de álbum, retratos e imagen de grupo.",
+  "telephone": "+573057064252",
+  "priceRange": "$$",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Bogotá"
+    },
+    {
+      "@type": "Country",
+      "name": "Colombia"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bogotá",
+    "addressRegion": "Bogotá D.C.",
+    "addressCountry": "CO"
+  },
+  "sameAs": [
+    "https://www.instagram.com/fotoxrolo/"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servicios de fotografía para bandas de rock",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Cobertura de Eventos y Conciertos",
+          "description": "Fotografía en vivo de conciertos, lanzamientos y festivales de rock en Bogotá."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Portadas de Álbum y EP",
+          "description": "Fotografía conceptual y de alta producción diseñada para carátulas de discos y sencillos."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Imagen de Grupo y Prensa",
+          "description": "Sesiones fotográficas grupales e individuales para prensa, press kits y redes sociales."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Paquete Imagen Completa",
+          "description": "Cobertura integral de fotografía en vivo, prensa, portada y contenido para redes."
+        }
+      }
+    ]
+  }
+}
+</script>
+
+<script>
+  // Marca JS activo para animaciones progresivas sin ocultar contenido a crawlers sin JS
+  document.documentElement.classList.add('js');
+</script>
+
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,9 +117,9 @@
     --offblack: #111111;
     --dark: #1a1a1a;
     --mid: #2c2c2c;
-    --steel: #3d3d3d;
-    --gray: #888;
-    --light: #c8c8c8;
+    --steel: #6b6b6b;
+    --gray: #a0a0a0;
+    --light: #d0d0d0;
     --white: #f5f2ee;
     --red: #c0392b;
     --red-dark: #922b21;
@@ -35,17 +138,21 @@
   }
 
   /* ───── NAV ───── */
-  nav {
+  .site-header {
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.2rem 4rem;
-    background: rgba(10,10,10,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 1.1rem 4rem;
+    position: relative;
   }
 
   .logo {
@@ -74,7 +181,13 @@
     transition: color 0.2s;
   }
 
-  nav a:hover { color: var(--red); }
+  nav a:hover, nav a:focus-visible { color: var(--red); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
 
   .nav-cta {
     font-family: 'Barlow Condensed', sans-serif;
@@ -93,6 +206,20 @@
     color: var(--red) !important;
   }
 
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    width: 40px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
   /* ───── HERO ───── */
   .hero {
     min-height: 100vh;
@@ -100,7 +227,7 @@
     flex-direction: column;
     justify-content: center;
     position: relative;
-    padding: 0 4rem;
+    padding: 5.5rem 4rem 3rem;
     overflow: hidden;
   }
 
@@ -110,14 +237,13 @@
     z-index: 0;
   }
 
-  /* Grid of placeholder photo boxes */
   .hero-photos {
     position: absolute;
     inset: 0;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 2px;
-    opacity: 0.35;
+    opacity: 0.4;
   }
 
   .hero-photo {
@@ -131,28 +257,14 @@
     height: 100%;
     object-fit: cover;
     object-position: center top;
-    filter: grayscale(30%) contrast(1.1);
-  }
-
-  /* Placeholder cuando no hay imagen */
-  .hero-photo-placeholder {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(180deg, #1f1f1f 0%, #111 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    color: #333;
-    text-transform: uppercase;
+    filter: grayscale(25%) contrast(1.1);
+    display: block;
   }
 
   .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.7) 55%, rgba(10,10,10,0.2) 100%);
+    background: linear-gradient(90deg, rgba(10,10,10,0.96) 0%, rgba(10,10,10,0.72) 55%, rgba(10,10,10,0.25) 100%);
     z-index: 1;
   }
 
@@ -164,7 +276,7 @@
 
   .hero-tag {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     letter-spacing: 4px;
     text-transform: uppercase;
     color: var(--red);
@@ -184,7 +296,7 @@
 
   h1 {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(4rem, 8vw, 7.5rem);
+    font-size: clamp(3.8rem, 7.8vw, 7.2rem);
     line-height: 0.92;
     letter-spacing: 2px;
     color: var(--white);
@@ -200,7 +312,7 @@
     font-size: 1.05rem;
     color: var(--light);
     line-height: 1.7;
-    max-width: 480px;
+    max-width: 510px;
     margin-bottom: 2.5rem;
     font-weight: 300;
   }
@@ -239,7 +351,7 @@
     color: var(--light);
     padding: 1rem 2.2rem;
     text-decoration: none;
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.25);
     transition: all 0.25s;
   }
 
@@ -253,7 +365,7 @@
 
   .section-label {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     letter-spacing: 4px;
     text-transform: uppercase;
     color: var(--red);
@@ -305,7 +417,7 @@
 
   .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 1px;
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.05);
@@ -334,7 +446,7 @@
   .service-num {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 3.5rem;
-    color: rgba(192,57,43,0.12);
+    color: rgba(192,57,43,0.32);
     line-height: 1;
     margin-bottom: 1rem;
     letter-spacing: 2px;
@@ -370,45 +482,47 @@
   }
 
   .portafolio-note {
-    font-size: 0.82rem;
-    color: var(--steel);
+    font-size: 0.85rem;
+    color: var(--gray);
     font-family: 'Barlow Condensed', sans-serif;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.8px;
     text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s;
   }
 
-  /* Layout para fotos verticales */
+  .portafolio-note:hover { color: var(--white); }
+
   .gallery-masonry {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 3px;
+    gap: 4px;
   }
 
   .gallery-col {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
   }
 
   .gallery-item {
     position: relative;
     overflow: hidden;
     background: var(--dark);
-    cursor: pointer;
+    margin: 0;
   }
 
-  /* Fotos verticales: más altas */
   .gallery-item.tall { aspect-ratio: 2/3; }
-  /* Fotos cuadradas */
   .gallery-item.square { aspect-ratio: 1/1; }
 
   .gallery-item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center top;
+    display: block;
     transition: transform 0.5s ease, filter 0.3s;
-    filter: grayscale(20%);
+    filter: grayscale(15%);
   }
 
   .gallery-item:hover img {
@@ -416,40 +530,10 @@
     filter: grayscale(0%);
   }
 
-  /* Placeholder de galería */
-  .gallery-placeholder {
-    width: 100%;
-    height: 100%;
-    background: var(--dark);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    transition: background 0.25s;
-  }
-
-  .gallery-item:hover .gallery-placeholder { background: var(--mid); }
-
-  .gallery-placeholder .icon {
-    font-size: 1.5rem;
-    color: var(--steel);
-  }
-
-  .gallery-placeholder p {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 2.5px;
-    color: var(--steel);
-    text-transform: uppercase;
-    text-align: center;
-    line-height: 1.6;
-  }
-
   .gallery-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(10,10,10,0.7);
+    background: linear-gradient(180deg, rgba(10,10,10,0) 45%, rgba(10,10,10,0.82) 100%);
     display: flex;
     align-items: flex-end;
     padding: 1.2rem;
@@ -461,11 +545,12 @@
 
   .gallery-tag {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--white);
-    border: 1px solid rgba(255,255,255,0.3);
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(10,10,10,0.45);
     padding: 0.3rem 0.7rem;
   }
 
@@ -542,42 +627,16 @@
     background: var(--dark);
   }
 
-  .proceso-img.main { aspect-ratio: 3/4; }
-  .proceso-img.accent { aspect-ratio: 16/9; }
+  .proceso-img.main { aspect-ratio: 4/5; }
+  .proceso-img.accent { aspect-ratio: 3/2; }
 
   .proceso-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: grayscale(15%);
-  }
-
-  .proceso-img-placeholder {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, var(--dark) 0%, #1a1a1a 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .proceso-img-placeholder p {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 2px;
-    color: var(--steel);
-    text-transform: uppercase;
-    text-align: center;
-    line-height: 1.8;
-  }
-
-  .red-accent {
-    width: 40px;
-    height: 2px;
-    background: var(--red);
-    margin-bottom: 0.3rem;
+    object-position: center top;
+    display: block;
+    filter: grayscale(10%);
   }
 
   /* ───── CONTACTO ───── */
@@ -616,7 +675,7 @@
     gap: 1rem;
     text-decoration: none;
     padding: 1.2rem 1.5rem;
-    border: 1px solid rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.08);
     background: var(--offblack);
     transition: all 0.25s;
     position: relative;
@@ -636,7 +695,7 @@
 
   .contact-link:hover {
     background: var(--dark);
-    border-color: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.16);
   }
 
   .contact-link:hover::before { transform: scaleY(1); }
@@ -651,7 +710,7 @@
 
   .contact-link-label {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     letter-spacing: 2.5px;
     text-transform: uppercase;
     color: var(--gray);
@@ -678,7 +737,6 @@
     transform: translateX(0);
   }
 
-  /* Info box derecha */
   .contact-right {
     display: flex;
     flex-direction: column;
@@ -687,7 +745,7 @@
 
   .info-block {
     padding: 2rem;
-    border: 1px solid rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.07);
     background: var(--offblack);
   }
 
@@ -700,7 +758,7 @@
     color: var(--white);
     margin-bottom: 1rem;
     padding-bottom: 0.8rem;
-    border-bottom: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
   }
 
   .info-list {
@@ -731,7 +789,7 @@
   /* ───── FOOTER ───── */
   footer {
     background: var(--offblack);
-    border-top: 1px solid rgba(255,255,255,0.05);
+    border-top: 1px solid rgba(255,255,255,0.06);
     padding: 2rem 4rem;
     display: flex;
     justify-content: space-between;
@@ -750,30 +808,57 @@
   .footer-logo span { color: var(--red); }
 
   footer p {
-    font-size: 0.78rem;
-    color: var(--steel);
+    font-size: 0.82rem;
+    color: var(--gray);
     font-weight: 300;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
   }
 
   /* ───── SCROLL ANIMATION ───── */
-  .reveal {
+  html.js .reveal {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
   }
 
-  .reveal.visible {
+  html.js .reveal.visible {
     opacity: 1;
     transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 
   /* ───── RESPONSIVE ───── */
   @media (max-width: 900px) {
     nav { padding: 1rem 1.5rem; }
-    nav ul { display: none; }
+    .menu-toggle { display: inline-flex; }
+    nav ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: rgba(10,10,10,0.98);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0.5rem 1.5rem 1rem;
+    }
+    nav ul.open { display: flex; }
+    nav ul li a {
+      display: block;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    nav ul li:last-child a { border-bottom: none; }
     section { padding: 4rem 1.5rem; }
-    .hero { padding: 0 1.5rem; }
+    .hero { padding: 5.5rem 1.5rem 3rem; }
     .hero-photos { grid-template-columns: repeat(2, 1fr); }
     .proceso-grid,
     .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
@@ -784,361 +869,337 @@
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="logo">ROCK<span>LENS</span></a>
-  <ul>
-    <li><a href="#servicios">Servicios</a></li>
-    <li><a href="#portafolio">Portafolio</a></li>
-    <li><a href="#proceso">Proceso</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-  </ul>
-  <a href="#contacto" class="nav-cta">Contratar</a>
-</nav>
+<!-- HEADER & NAV -->
+<header class="site-header">
+  <nav aria-label="Navegación principal">
+    <a href="#" class="logo" aria-label="Rock Lens — Inicio">ROCK<span>LENS</span></a>
+    <ul id="nav-menu">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#portafolio">Portafolio</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#contacto" class="nav-cta">Contratar</a>
+      <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">☰</button>
+    </div>
+  </nav>
+</header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg">
-    <div class="hero-photos">
-      <!-- Reemplaza src="" con tus imágenes. Tip: usa fotos verticales. -->
-      <div class="hero-photo">
-                <img src="Foto(10).jpeg" alt="Fotodecantantefemenina"> 
+<main>
+  <!-- HERO -->
+  <section class="hero" aria-label="Presentación">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-photos">
+        <div class="hero-photo">
+          <img src="img/hero-vocalista-rock-en-vivo-bogota.webp" alt="Vocalista de banda de rock cantando en concierto en Bogotá" width="900" height="1350" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-photo">
+          <img src="img/hero-guitarrista-concierto-rock.webp" alt="Guitarrista de rock tocando en escenario en vivo" width="900" height="1350" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-photo">
+          <img src="img/hero-bajista-metal-escenario.webp" alt="Bajista de banda de rock y metal en presentación nocturna" width="900" height="1126" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-photo">
+          <img src="img/hero-baterista-luces-concierto.webp" alt="Baterista en vivo bajo iluminación azul de escenario" width="900" height="1350" fetchpriority="high" decoding="async">
+        </div>
       </div>
-      <div class="hero-photo">
-                <img src="Foto(10).jpeg" alt=""> 
-      </div>
-      <div class="hero-photo">
-      
-        <img src="Foto(1).jpeg"> 
-      </div>
-      <div class="hero-photo">
-                <img src="Foto(3).jpeg"> 
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-tag">Fotografía para bandas de rock · Bogotá</p>
+      <h1>La imagen<br>que tu<br><em>banda</em><br>necesita</h1>
+      <p class="hero-sub">
+        Cobertura de conciertos y festivales, portadas de álbum e imagen de grupo en Bogotá.
+        Todo lo visual que una banda de rock necesita para destacar en escenario, prensa y redes.
+      </p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn-primary">Habla conmigo</a>
+        <a href="#portafolio" class="btn-ghost">Ver trabajo</a>
       </div>
     </div>
-    <div class="hero-overlay"></div>
-  </div>
+  </section>
 
-  <div class="hero-content">
-    <p class="hero-tag">Fotografía profesional</p>
-    <h1>La imagen<br>que tu<br><em>banda</em><br>necesita</h1>
-    <p class="hero-sub">
-      Cobertura de conciertos, portadas de álbumes e imagen de grupo. 
-      Todo lo visual que una banda de rock necesita para brillar.
-    </p>
-    <div class="hero-actions">
-      <a href="#contacto" class="btn-primary">Habla conmigo</a>
-      <a href="#portafolio" class="btn-ghost">Ver trabajo</a>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICIOS -->
-<section id="servicios">
-  <div class="services-header">
-    <div>
-      <p class="section-label">Lo que ofrezco</p>
-      <h2>Servicios</h2>
-    </div>
-    <p class="section-intro">
-      Me especializo en capturar la energía y la identidad visual de las bandas de rock, desde el escenario hasta el estudio.
-    </p>
-  </div>
-
-  <div class="services-grid">
-    <div class="service-card reveal">
-      <p class="service-num">01</p>
-      <p class="service-title">Cobertura de Eventos</p>
-      <p class="service-desc">
-        Capturo el momento exacto donde la música y la emoción se encuentran. Conciertos, lanzamientos, festivales — registro la energía en vivo que define a una banda.
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="services-header">
+      <div>
+        <p class="section-label">Lo que ofrezco</p>
+        <h2>Servicios</h2>
+      </div>
+      <p class="section-intro">
+        Me especializo en capturar la energía y la identidad visual de las bandas de rock en Bogotá y Colombia, desde el escenario hasta el estudio.
       </p>
     </div>
-    <div class="service-card reveal">
-      <p class="service-num">02</p>
-      <p class="service-title">Portadas de Álbum</p>
-      <p class="service-desc">
-        Fotografía conceptual y de alta producción pensada para ser la cara de tu disco. Planeamos juntos el concepto visual que comunique el alma de tu música.
-      </p>
-    </div>
-    <div class="service-card reveal">
-      <p class="service-num">03</p>
-      <p class="service-title">Imagen de Grupo</p>
-      <p class="service-desc">
-        Sesiones fotográficas para prensa, redes sociales y material promocional. Retratos individuales y grupales que proyectan carácter e identidad.
-      </p>
-    </div>
-    <div class="service-card reveal">
-      <p class="service-num">04</p>
-      <p class="service-title">Imagen Completa</p>
-      <p class="service-desc">
-        Paquete integral que cubre todos los aspectos visuales de tu banda: en vivo, prensa, portada y contenido para redes. Una identidad coherente de principio a fin.
-      </p>
-    </div>
-  </div>
-</section>
 
-<!-- PORTAFOLIO -->
-<section id="portafolio">
-  <div class="portafolio-header">
-    <div>
-      <p class="section-label">Trabajo reciente</p>
-      <h2>Portafolio</h2>
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <p class="service-num" aria-hidden="true">01</p>
+        <h3 class="service-title">Cobertura de Eventos</h3>
+        <p class="service-desc">
+          Capturo el momento exacto donde la música y la emoción se encuentran. Conciertos, lanzamientos, festivales — registro la energía en vivo que define a una banda.
+        </p>
+      </article>
+      <article class="service-card reveal">
+        <p class="service-num" aria-hidden="true">02</p>
+        <h3 class="service-title">Portadas de Álbum</h3>
+        <p class="service-desc">
+          Fotografía conceptual y de alta producción pensada para ser la cara de tu disco o EP. Planeamos juntos el concepto visual que comunique el alma de tu música.
+        </p>
+      </article>
+      <article class="service-card reveal">
+        <p class="service-num" aria-hidden="true">03</p>
+        <h3 class="service-title">Imagen de Grupo</h3>
+        <p class="service-desc">
+          Sesiones fotográficas para prensa, redes sociales y material promocional. Retratos individuales y grupales que proyectan carácter e identidad.
+        </p>
+      </article>
+      <article class="service-card reveal">
+        <p class="service-num" aria-hidden="true">04</p>
+        <h3 class="service-title">Imagen Completa</h3>
+        <p class="service-desc">
+          Paquete integral que cubre todos los aspectos visuales de tu banda: en vivo, prensa, portada y contenido para redes. Una identidad coherente de principio a fin.
+        </p>
+      </article>
     </div>
-    <p class="portafolio-note">Más trabajo en Instagram →</p>
-  </div>
+  </section>
 
-  <!-- 
-    GALERÍA: Optimizada para fotos verticales.
-    Reemplaza los bloques .gallery-placeholder con:
-    <img src="fotos/nombre.jpg" alt="descripción">
-    
-    Las clases "tall" son para fotos verticales (2:3).
-    Las clases "square" son para fotos cuadradas (1:1).
-  -->
-  <div class="gallery-masonry">
-    <!-- Columna 1 -->
-    <div class="gallery-col">
-      <div class="gallery-item tall reveal">
-        <div class="gallery-placeholder">
-          <img src="Foto(1).jpeg"> 
-          <div class="red-accent"></div>
-          
-        </div>
-        <div class="gallery-overlay"><span class="gallery-tag">Evento en vivo</span></div>
+  <!-- PORTAFOLIO -->
+  <section id="portafolio">
+    <div class="portafolio-header">
+      <div>
+        <p class="section-label">Trabajo reciente</p>
+        <h2>Portafolio</h2>
       </div>
-      <div class="gallery-item square reveal">
-        <div class="gallery-placeholder">
-           <img src="Foto(5).jpeg"> 
-          <div class="red-accent"></div>
-          
-        </div>
-        <div class="gallery-overlay"><span class="gallery-tag">Imagen de grupo</span></div>
-      </div>
+      <a href="https://www.instagram.com/fotoxrolo/" target="_blank" rel="noopener noreferrer" class="portafolio-note">
+        Más trabajo en Instagram →
+      </a>
     </div>
 
-    <!-- Columna 2 -->
-    <div class="gallery-col">
-      <div class="gallery-item square reveal">
-        <div class="gallery-placeholder">
-          <img src="Foto(7).jpeg">
-          <div class="red-accent"></div>
-          
-        </div>
-        <div class="gallery-overlay"><span class="gallery-tag">Portada álbum</span></div>
+    <div class="gallery-masonry">
+      <!-- Columna 1 -->
+      <div class="gallery-col">
+        <figure class="gallery-item tall reveal">
+          <img src="img/portafolio-concierto-banda-rock-bogota.webp" alt="Banda de rock completa tocando en concierto nocturno bajo luces rojas y azules en Bogotá" width="900" height="1200" loading="lazy" decoding="async">
+          <figcaption class="gallery-overlay"><span class="gallery-tag">Evento en vivo</span></figcaption>
+        </figure>
+        <figure class="gallery-item square reveal">
+          <img src="img/portafolio-banda-en-escenario-luces.webp" alt="Integrantes de banda de rock interactuando en el escenario durante un toque en vivo" width="900" height="1126" loading="lazy" decoding="async">
+          <figcaption class="gallery-overlay"><span class="gallery-tag">Imagen de grupo</span></figcaption>
+        </figure>
       </div>
-      <div class="gallery-item tall reveal">
-        <div class="gallery-placeholder">
-           <img src="Foto(8).jpeg"> 
-          <div class="red-accent"></div>
-         
-        </div>
-        <div class="gallery-overlay"><span class="gallery-tag">Evento en vivo</span></div>
-      </div>
-    </div>
 
-    <!-- Columna 3 -->
-    <div class="gallery-col">
-      <div class="gallery-item tall reveal">
-        <div class="gallery-placeholder">
-          <img src="Foto(6).jpeg"> 
-          <div class="red-accent"></div>
-         
-        </div>
-        <div class="gallery-overlay"><span class="gallery-tag">Imagen de grupo</span></div>
+      <!-- Columna 2 -->
+      <div class="gallery-col">
+        <figure class="gallery-item square reveal">
+          <img src="img/portafolio-guitarrista-electrica-vivo.webp" alt="Guitarrista tocando solo de guitarra eléctrica bajo iluminación azul de concierto" width="900" height="1126" loading="lazy" decoding="async">
+          <figcaption class="gallery-overlay"><span class="gallery-tag">Retrato en vivo</span></figcaption>
+        </figure>
+        <figure class="gallery-item tall reveal">
+          <img src="img/portafolio-vocalista-festival-rock.webp" alt="Vocalista gritando al micrófono durante presentación de festival de rock al aire libre" width="900" height="1350" loading="lazy" decoding="async">
+          <figcaption class="gallery-overlay"><span class="gallery-tag">Festival en vivo</span></figcaption>
+        </figure>
       </div>
-      <div class="gallery-item square reveal">
-        <div class="gallery-placeholder">
-           <img src="09210019.jpeg"> 
-          <div class="red-accent"></div>
-          
-        </div>
-        <div class="gallery-overlay"><span class="gallery-tag">Evento en vivo</span></div>
+
+      <!-- Columna 3 -->
+      <div class="gallery-col">
+        <figure class="gallery-item tall reveal">
+          <img src="img/portafolio-guitarristas-toque-rock.webp" alt="Dos guitarristas y baterista tocando rock en vivo con luces magenta y azules" width="900" height="1126" loading="lazy" decoding="async">
+          <figcaption class="gallery-overlay"><span class="gallery-tag">Evento en vivo</span></figcaption>
+        </figure>
+        <figure class="gallery-item square reveal">
+          <img src="img/portafolio-baterista-sesion-en-vivo.webp" alt="Baterista de rock tocando en escenario con batería roja y platillos" width="900" height="1350" loading="lazy" decoding="async">
+          <figcaption class="gallery-overlay"><span class="gallery-tag">Batería en vivo</span></figcaption>
+        </figure>
+      </div>
+
+      <!-- Columna 4 -->
+      <div class="gallery-col">
+        <figure class="gallery-item square reveal">
+          <img src="img/portafolio-retrato-guitarrista-rock.webp" alt="Guitarrista con guitarra eléctrica roja en presentación en vivo" width="900" height="1126" loading="lazy" decoding="async">
+          <figcaption class="gallery-overlay"><span class="gallery-tag">Retrato en vivo</span></figcaption>
+        </figure>
+        <figure class="gallery-item tall reveal">
+          <img src="img/portafolio-dueto-escenario-rock.webp" alt="Vocalista y guitarrista en plena descarga musical sobre el escenario" width="900" height="1126" loading="lazy" decoding="async">
+          <figcaption class="gallery-overlay"><span class="gallery-tag">Evento en vivo</span></figcaption>
+        </figure>
       </div>
     </div>
 
-    <!-- Columna 4 -->
-    <div class="gallery-col">
-      <div class="gallery-item square reveal">
-        <div class="gallery-placeholder">
-           <img src="03090012.jpeg"> 
-          <div class="red-accent"></div>
-        
-        </div>
-        <div class="gallery-overlay"><span class="gallery-tag">Portada álbum</span></div>
-      </div>
-      <div class="gallery-item tall reveal">
-        <div class="gallery-placeholder">
-           <img src="Foto(3).jpeg"> 
-          <div class="red-accent"></div>
-         
-        </div>
-        <div class="gallery-overlay"><span class="gallery-tag">Imagen de grupo</span></div>
-      </div>
+    <div class="portafolio-cta">
+      <a href="https://www.instagram.com/fotoxrolo/" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+        Ver más en Instagram →
+      </a>
     </div>
-  </div>
+  </section>
 
-  <div class="portafolio-cta">
-    <a href="https://www.instagram.com/fotoxrolo" target="_blank" class="btn-ghost">
-      Ver más en Instagram →
-    </a>
-  </div>
-</section>
+  <!-- PROCESO -->
+  <section id="proceso">
+    <p class="section-label">Cómo trabajo</p>
+    <h2>El Proceso</h2>
 
-<!-- PROCESO -->
-<section id="proceso">
-  <p class="section-label">Cómo trabajo</p>
-  <h2>El Proceso</h2>
-
-  <div class="proceso-grid">
-    <div class="proceso-steps">
-      <div class="step reveal">
-        <span class="step-num">01</span>
-        <div class="step-content">
-          <h3>Conversación inicial</h3>
-          <p>Hablamos sobre tu banda, tu música y lo que quieren comunicar. Entiendo tu identidad antes de tomar la primera foto.</p>
+    <div class="proceso-grid">
+      <div class="proceso-steps">
+        <div class="step reveal">
+          <span class="step-num" aria-hidden="true">01</span>
+          <div class="step-content">
+            <h3>Conversación inicial</h3>
+            <p>Hablamos sobre tu banda, tu música y lo que quieren comunicar. Entiendo tu identidad antes de tomar la primera foto.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="step-num" aria-hidden="true">02</span>
+          <div class="step-content">
+            <h3>Planeación visual</h3>
+            <p>Definimos locaciones, estética, vestuario y concepto. Todo pensado para que el resultado sea coherente con tu sonido.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="step-num" aria-hidden="true">03</span>
+          <div class="step-content">
+            <h3>Sesión o cobertura</h3>
+            <p>En estudio, locación o en vivo. Trabajo de manera natural para capturar momentos reales y poderosos.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="step-num" aria-hidden="true">04</span>
+          <div class="step-content">
+            <h3>Edición y entrega</h3>
+            <p>Selección y edición profesional. Entrega de archivos en alta resolución listos para prensa, redes y producción física.</p>
+          </div>
         </div>
       </div>
-      <div class="step reveal">
-        <span class="step-num">02</span>
-        <div class="step-content">
-          <h3>Planeación visual</h3>
-          <p>Definimos locaciones, estética, vestuario y concepto. Todo pensado para que el resultado sea coherente con tu sonido.</p>
+
+      <div class="proceso-visual reveal">
+        <div class="proceso-img main">
+          <img src="img/proceso-sesion-guitarra-estudio-vivo.webp" alt="Guitarrista de rock con guitarra blanca en sesión de fotografía de alto contraste" width="1000" height="1250" loading="lazy" decoding="async">
         </div>
-      </div>
-      <div class="step reveal">
-        <span class="step-num">03</span>
-        <div class="step-content">
-          <h3>Sesión o cobertura</h3>
-          <p>En estudio, locación o en vivo. Trabajo de manera natural para capturar momentos reales y poderosos.</p>
-        </div>
-      </div>
-      <div class="step reveal">
-        <span class="step-num">04</span>
-        <div class="step-content">
-          <h3>Edición y entrega</h3>
-          <p>Selección y edición profesional. Entrega de archivos en alta resolución listos para prensa, redes y producción física.</p>
+        <div class="proceso-img accent">
+          <img src="img/proceso-imagen-grupo-banda-rock-bogota.webp" alt="Retrato grupal de banda de rock de cinco integrantes en Bogotá" width="1200" height="800" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="proceso-visual reveal">
-      <div class="proceso-img main">
-         <img src="09210045.jpeg"> 
-        <div class="proceso-img-placeholder">
-          <div class="red-accent"></div>
-          
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <p class="section-label">¿Listo para trabajar?</p>
+
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h2>Hablemos de<br>tu proyecto</h2>
+        <p class="contact-body">
+          Ya sea un concierto, una portada o toda la imagen de tu banda — cuéntame qué tienes en mente.
+          Respondo rápido y sin compromisos.
+        </p>
+
+        <div class="contact-links">
+          <a href="https://wa.me/573057064252?text=Hola,%20vi%20tu%20trabajo%20y%20quiero%20contratar%20una%20sesi%C3%B3n%20fotogr%C3%A1fica%20para%20mi%20banda."
+             target="_blank" rel="noopener noreferrer" class="contact-link">
+            <span class="contact-link-icon" aria-hidden="true">📲</span>
+            <span class="contact-link-text">
+              <span class="contact-link-label">WhatsApp</span>
+              <span class="contact-link-value">+57 305 706 4252</span>
+            </span>
+            <span class="contact-link-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a href="https://www.instagram.com/fotoxrolo/" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <span class="contact-link-icon" aria-hidden="true">📷</span>
+            <span class="contact-link-text">
+              <span class="contact-link-label">Instagram</span>
+              <span class="contact-link-value">@fotoxrolo</span>
+            </span>
+            <span class="contact-link-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
-      <div class="proceso-img accent">
-         <img src="Foto(9).jpeg"> 
-        <div class="proceso-img-placeholder">
-          <div class="red-accent"></div>
-         
+
+      <div class="contact-right">
+        <div class="info-block reveal">
+          <h3>¿Qué incluye cada servicio?</h3>
+          <ul class="info-list">
+            <li>Sesión de fotos profesional en locación o estudio</li>
+            <li>Edición y retoque de imágenes seleccionadas</li>
+            <li>Entrega en alta resolución (web + imprenta)</li>
+            <li>Derechos de uso para prensa y redes sociales</li>
+            <li>Galería privada para descargar las fotos</li>
+          </ul>
+        </div>
+
+        <div class="info-block reveal">
+          <h3>Tipos de sesión disponibles</h3>
+          <ul class="info-list">
+            <li>Cobertura de conciertos y eventos en vivo</li>
+            <li>Sesión de imagen de grupo o individual</li>
+            <li>Fotografía para portadas de álbum o EP</li>
+            <li>Paquete imagen completa de banda</li>
+          </ul>
+        </div>
+
+        <div class="info-block reveal">
+          <h3>Zonas de trabajo</h3>
+          <ul class="info-list">
+            <li>Bogotá y área metropolitana</li>
+            <li>Disponible para viajes según el proyecto</li>
+            <li>Estudio propio o locación elegida por la banda</li>
+          </ul>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- CONTACTO -->
-<section id="contacto">
-  <p class="section-label">¿Listo para trabajar?</p>
-
-  <div class="contact-grid">
-    <div class="contact-left">
-      <h2>Hablemos de<br>tu proyecto</h2>
-      <p class="contact-body">
-        Ya sea un concierto, una portada o toda la imagen de tu banda — cuéntame qué tienes en mente. 
-        Respondo rápido y sin compromisos.
-      </p>
-
-      <div class="contact-links">
-        <!-- WHATSAPP: reemplaza +57XXXXXXXXXX con tu número (con código de país, sin espacios) -->
-        <a href="https://wa.me/+573057064252?text=Hola,%20vi%20tu%20trabajo%20y%20quiero%20contratar%20una%20sesi%C3%B3n%20fotogr%C3%A1fica%20para%20mi%20banda." 
-           target="_blank" class="contact-link">
-          <span class="contact-link-icon">📲</span>
-          <span class="contact-link-text">
-            <span class="contact-link-label">WhatsApp</span>
-            <span class="contact-link-value">+57 3057064252</span>
-          </span>
-          <span class="contact-link-arrow">→</span>
-        </a>
-
-        <!-- INSTAGRAM: reemplaza TU_USUARIO con tu arroba -->
-        <a href="https://www.instagram.com/fotoxrolo/" target="_blank" class="contact-link">
-          <span class="contact-link-icon">📷</span>
-          <span class="contact-link-text">
-            <span class="contact-link-label">Instagram</span>
-            <span class="contact-link-value">@fotoxrolo</span>
-          </span>
-          <span class="contact-link-arrow">→</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="contact-right">
-      <div class="info-block reveal">
-        <h3>¿Qué incluye cada servicio?</h3>
-        <ul class="info-list">
-          <li>Sesión de fotos profesional en locación o estudio</li>
-          <li>Edición y retoque de imágenes seleccionadas</li>
-          <li>Entrega en alta resolución (web + imprenta)</li>
-          <li>Derechos de uso para prensa y redes sociales</li>
-          <li>Galería privada para descargar las fotos</li>
-        </ul>
-      </div>
-
-      <div class="info-block reveal">
-        <h3>Tipos de sesión disponibles</h3>
-        <ul class="info-list">
-          <li>Cobertura de conciertos y eventos en vivo</li>
-          <li>Sesión de imagen de grupo o individual</li>
-          <li>Fotografía para portadas de álbum o EP</li>
-          <li>Paquete imagen completa de banda</li>
-        </ul>
-      </div>
-
-      <div class="info-block reveal">
-        <h3>Zonas de trabajo</h3>
-        <ul class="info-list">
-          <li>Bogotá y área metropolitana</li>
-          <li>Disponible para viajes según el proyecto</li>
-          <li>Estudio propio o locación elegida por la banda</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <!-- FOOTER -->
 <footer>
   <span class="footer-logo">ROCK<span>LENS</span></span>
-  <p>© 2025 · Fotografía para bandas </p>
+  <p>© 2026 Rock Lens · Fotografía para bandas de rock en Bogotá</p>
   <p>Hecho con pasión por la música</p>
 </footer>
 
 <script>
-  // Animaciones de scroll
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, 80);
-        observer.unobserve(entry.target);
-      }
+  // Menú móvil
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
+  if (menuToggle && navMenu) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
     });
-  }, { threshold: 0.12 });
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+  }
 
-  reveals.forEach(el => observer.observe(el));
+  // Animaciones de scroll con fallback seguro
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('visible'));
+  }
 
   // Stagger para grillas
   document.querySelectorAll('.services-grid .service-card').forEach((card, i) => {
-    card.style.transitionDelay = `${i * 80}ms`;
+    card.style.transitionDelay = `${i * 70}ms`;
   });
 
   document.querySelectorAll('.gallery-item').forEach((item, i) => {
-    item.style.transitionDelay = `${(i % 4) * 60}ms`;
+    item.style.transitionDelay = `${(i % 4) * 55}ms`;
   });
 </script>
 </body>
